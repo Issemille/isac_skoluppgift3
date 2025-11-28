@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.ProgDesignAssignment.Pages.PetDetailsPage"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             Title="Pet Details">
+
+        <ScrollView>
+                <VerticalStackLayout Spacing="15"
+                                     Padding="20">
+                        <Border Stroke="#E0E0E0"
+                                StrokeThickness="1"
+                                Padding="15"
+                                Margin="0,0,0,10">
+                                <VerticalStackLayout Spacing="12">
+
+                                        <Label Text="Pet Number:"
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               TextColor="Black"/>
+
+                                        <Entry Text="{Binding Pet.Number, Mode=TwoWay}"
+                                               Placeholder="Enter Pet Number"
+                                               FontSize="16"
+                                               TextColor="Black"
+                                               BackgroundColor="#F7F7F7"/>
+                                        <Label Text="Pet Name:"
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               TextColor="Black"/>
+                                        <Entry Text="{Binding Pet.Name, Mode=TwoWay}"
+                                               Placeholder="Enter Pet Name"
+                                               FontSize="16"
+                                               TextColor="Black"
+                                               BackgroundColor="#F7F7F7"/>
+                                        <Label Text="BirthDate:"
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               TextColor="Black"/>
+                                        <DatePicker Date="{Binding Pet.BirthDate, Mode=TwoWay}"
+                                                    Format="yyyy-mm-dd"
+                                                    MaximumDate="{x:Static sys:DateTime.Now}"
+                                                    MinimumDate="1900-01-01"
+                                                    BackgroundColor="#F7F7F7"/>
+                                        <Label Text="Species:"
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               TextColor="Black"/>
+                                        <Entry Text="{Binding Pet.Species.Name, Mode=TwoWay}"
+                                               IsReadOnly="True"
+                                               FontSize="16"
+                                               BackgroundColor="#F0F0F0"
+                                               TextColor="Gray"/>
+                                        <Picker x:Name="SpeciesPicker"
+                                                ItemsSource="{Binding Species}"
+                                                SelectedItem="{Binding Pet.Species, Mode=TwoWay}"
+                                                ItemDisplayBinding="{Binding Name}"
+                                                HorizontalOptions="Fill"/>
+                                </VerticalStackLayout>
+                        </Border>
+                        <Button Text="Save Changes"
+                                Command="{Binding SavePetCommand}"
+                                BackgroundColor="#4A90E2"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Padding="12"/>
+                        <Button Text="Delete Pet"
+                                Command="{Binding DeletePetCommand}"
+                                BackgroundColor="#E74C3C"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Padding="12"/>
+
+                </VerticalStackLayout>
+        </ScrollView>
+
+
+</ContentPage>

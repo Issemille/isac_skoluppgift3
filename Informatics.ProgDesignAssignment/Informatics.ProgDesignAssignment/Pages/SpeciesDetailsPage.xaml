@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.ProgDesignAssignment.Pages.SpeciesDetailsPage"
+             Title="Species Details"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15"
+                             Padding="20">
+            <!-- Species Details Section -->
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Species:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Entry Text="{Binding Species.Name, Mode=TwoWay}"
+                           Placeholder="Enter species"
+                           FontSize="16"
+                           TextColor="Black"
+                           Background="#F7F7F7"/>
+
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Save changes"
+                    Command="{Binding SaveSpeciesCommand}"
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+            <Button Text="Delete species"
+                    Command="{Binding DeleteSpeciesCommand}"
+                    BackgroundColor="#E74C3C"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+
+            <Label Text="Pets of this Species:"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   TextColor="Black"/>
+            <CollectionView ItemsSource="{Binding Species.Pets}"
+                            SelectionMode="None"
+                            VerticalOptions="FillAndExpand"
+                            ItemsUpdatingScrollMode="KeepItemsInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="Azure"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="5"
+                                BackgroundColor="#F0F0F0"
+                                StrokeShape="RoundRectangle 10">
+                            <Grid ColumnDefinitions="*, Auto"
+                                  RowDefinitions="Auto">
+
+                                <!-- Pet Name -->
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Text="{Binding Number}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="Gray"
+                                       BackgroundColor="#F0F0F0"
+                                       Padding="5"/>
+                                <!-- Pet Name -->
+                                <Label Grid.Row="0"
+                                       Grid.Column="1"
+                                       Text="{Binding Name}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="Gray"
+                                       BackgroundColor="#F0F0F0"
+                                       Padding="5"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Empty View -->
+                <CollectionView.EmptyView>
+                    <Label Text="No pets found"
+                           FontSize="16"
+                           FontAttributes="Italic"
+                           TextColor="Gray"
+                           BackgroundColor="#F0F0F0"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Padding="10"/>
+                </CollectionView.EmptyView>
+
+
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

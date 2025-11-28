@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.ProgDesignAssignment.Pages.AddSpeciesPage"
+             Title="Add Species">
+
+
+        <VerticalStackLayout Spacing="15"
+                        Padding="20">
+                <ScrollView>
+                        <VerticalStackLayout Spacing="15"
+                                             Padding="20">
+                                <!-- Pet Details Section -->
+                                <Border Stroke="#E0E0E0"
+                                        StrokeThickness="1"
+                                        Padding="15"
+                                        Margin="0,0,0,10">
+                                        <VerticalStackLayout Spacing="12">
+                                               <Label Text="Species Name:"
+                                                       FontAttributes="Bold"
+                                                       FontSize="16"
+                                                       TextColor="Black"/>
+                                                <Entry Text="{Binding Species.Name, Mode=TwoWay}"
+                                                       Placeholder="Enter Species Name"
+                                                       FontSize="16"
+                                                       TextColor="Black"
+                                                       BackgroundColor="#F7F7F7"/>
+                                        </VerticalStackLayout>
+                                </Border>
+                                <Button Text="Add"
+                                        Command="{Binding SaveSpeciesCommand}"
+                                        BackgroundColor="#27AE60"
+                                        TextColor="White"
+                                        FontAttributes="Bold"
+                                        Padding="12"/>
+
+                        </VerticalStackLayout>
+                </ScrollView>
+              
+        </VerticalStackLayout>
+</ContentPage>
